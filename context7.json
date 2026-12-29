@@ -15,5 +15,7 @@
     "Send estimate_only true to know the price first and max_cost_cents as the ceiling.",
     "Send an Idempotency-Key for every short, so a retry or a second scheduled run is not paid twice.",
     "Read the key from GENMAGIC_API_KEY on a server, never in a browser or a mobile app."
-  ]
+  ],
+  "url": "https://context7.com/founden-bot/faceless-shorts-api",
+  "public_key": "pk_gHRZDI3NQMQFTyaTdVIRS"
 }
