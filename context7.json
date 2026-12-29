@@ -1,0 +1,19 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Faceless Shorts API (GenMagic)",
+  "description": "API that turns an idea, a script, a blog post or an RSS feed into one finished faceless short video: script, AI narrator, filmed scenes, captions and music in one MP4 for YouTube Shorts, TikTok and Reels. Any language, pay per video. Python, JavaScript, curl, GitHub Actions, n8n, Make and MCP.",
+  "folders": [
+    "docs"
+  ],
+  "excludeFiles": [
+    "LICENSE"
+  ],
+  "rules": [
+    "One request makes one whole video: POST https://genmagic.co/api/v1/shorts with exactly one of idea, script or prompt. Do not build the script, the voice, the clips and the captions separately.",
+    "Use script for finished text that has to be read word for word, and idea for a subject, notes or the link of an article.",
+    "It is asynchronous: read GET /shorts/{id} every 15 seconds until status is completed, failed or waiting_for_credit, or send webhook_url. Never send it again while it waits for credit.",
+    "Send estimate_only true to know the price first and max_cost_cents as the ceiling.",
+    "Send an Idempotency-Key for every short, so a retry or a second scheduled run is not paid twice.",
+    "Read the key from GENMAGIC_API_KEY on a server, never in a browser or a mobile app."
+  ]
+}

@@ -1,2 +1,61 @@
-# faceless-shorts-api
-Turn an idea, a script, a blog post or an RSS feed into a finished faceless short: script, AI narrator, filmed scenes, captions and music in one MP4. Python, JavaScript, curl, GitHub Actions, n8n and MCP.
+# Faceless shorts API
+
+Send an idea, a script or the link of a blog post. Get back one finished vertical video of 10 to 90 seconds: script, narrator, filmed scenes, captions and music, cut together in one MP4 for YouTube Shorts, TikTok and Reels. It runs on [GenMagic's Shorts API](https://genmagic.co/shorts-api?utm_source=github&utm_medium=docs&utm_campaign=faceless-shorts-api): you pay per video from a prepaid balance, without a subscription, and a scene that fails costs nothing.
+
+## Idea to a finished short in Python
+
+Set `GENMAGIC_API_KEY` first ([get a key](https://genmagic.co/get-api-key?utm_source=github&utm_medium=docs&utm_campaign=faceless-shorts-api), a new account starts with a little free credit). A short takes one to three minutes as a rule, so you start it and ask for it until it is ready.
+
+```python
+import os, time, requests
+
+BASE = "https://genmagic.co/api/v1"
+HEADERS = {"Authorization": f"Bearer {os.environ['GENMAGIC_API_KEY']}"}
+
+started = requests.post(f"{BASE}/shorts", headers=HEADERS, json={
+    "idea": "Why octopuses have three hearts",
+    "duration": 30,
+}, timeout=60)
+started.raise_for_status()
+short = started.json()
+
+while short["status"] not in ("completed", "failed", "waiting_for_credit"):
+    time.sleep(15)
+    short = requests.get(f"{BASE}/shorts/{short['id']}", headers=HEADERS, timeout=60).json()
+
+print(short["status"], short.get("title"), short.get("url"))
+```
+
+## The same in JavaScript
+
+```js
+const BASE = "https://genmagic.co/api/v1";
+const headers = { Authorization: `Bearer ${process.env.GENMAGIC_API_KEY}`, "Content-Type": "application/json" };
+
+let short = await (await fetch(`${BASE}/shorts`, {
+  method: "POST",
+  headers,
+  body: JSON.stringify({ idea: "Why octopuses have three hearts", duration: 30 }),
+})).json();
+if (short.error) throw new Error(short.error.message);
+
+while (!["completed", "failed", "waiting_for_credit"].includes(short.status)) {
+  await new Promise((done) => setTimeout(done, 15_000));
+  short = await (await fetch(`${BASE}/shorts/${short.id}`, { headers })).json();
+}
+console.log(short.status, short.title, short.url);
+```
+
+## Guides
+
+| You want | Read |
+| --- | --- |
+| Your own words read aloud, word for word | [Script to video](docs/script-to-video.md) |
+| A video of every new blog post | [Blog post and RSS feed to video](docs/blog-and-rss-to-video.md) |
+| Another language, another narrator, other music | [Languages, voices and music](docs/languages-voices-music.md) |
+| The same character or product in every video | [Your own pictures](docs/characters-and-products.md) |
+| One new short every day | [A short every day](docs/daily-shorts.md) |
+| The price first, a ceiling, and a message when it is ready | [Prices, limits and webhooks](docs/prices-limits-webhooks.md) |
+| No code | [n8n, Make and AI assistants](docs/no-code-and-agents.md) |
+
+The programs are also in [examples](examples), each on its own. All of them were run against the live API before they were published. Single clips instead of whole videos: [ai-video-generation-api](https://github.com/founden-bot/ai-video-generation-api).
