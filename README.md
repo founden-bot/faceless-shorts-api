@@ -46,6 +46,15 @@ while (!["completed", "failed", "waiting_for_credit"].includes(short.status)) {
 console.log(short.status, short.title, short.url);
 ```
 
+## Run from Claude, Grok, Cursor, LM Studio, TypingMind, or Make
+
+Prefer to generate shorts straight from an AI assistant or automation builder instead of writing a polling loop?
+
+- **Focused Shorts MCP server (Official MCP Registry `co.genmagic/shorts`):** `https://genmagic.co/api/mcp/shorts` (OAuth 2.1 or `Authorization: Bearer gm_live_...`, same pay-per-video balance).
+- **1-click Claude Web & Desktop:** [Add GenMagic Shorts to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=GenMagic%20Shorts&connectorUrl=https%3A%2F%2Fgenmagic.co%2Fapi%2Fmcp%2Fshorts).
+- **LM Studio, Cursor / Grok Build, VS Code & TypingMind:** 1-click install links and direct HTTP plugins at [genmagic.co/mcp](https://genmagic.co/mcp?utm_source=github&utm_medium=docs&utm_campaign=faceless-shorts-api) and [genmagic.co/typingmind](https://genmagic.co/typingmind?utm_source=github&utm_medium=docs&utm_campaign=faceless-shorts-api).
+- **Make commercial blueprints & n8n:** ready-to-import scenarios at [genmagic.co/make](https://genmagic.co/make?utm_source=github&utm_medium=docs&utm_campaign=faceless-shorts-api).
+
 ## Guides
 
 | You want | Read |
