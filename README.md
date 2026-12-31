@@ -68,3 +68,11 @@ Prefer to generate shorts straight from an AI assistant or automation builder in
 | No code | [n8n, Make and AI assistants](docs/no-code-and-agents.md) |
 
 The programs are also in [examples](examples), each on its own. All of them were run against the live API before they were published. Single clips instead of whole videos: [ai-video-generation-api](https://github.com/founden-bot/ai-video-generation-api).
+
+## New in MCP v1.2.4 (Claude, Cursor, Gemini CLI & Google ADK)
+
+Run commercial shorts, ad variations, video series, and HeyGen avatar batches directly from your AI assistant with zero local server:
+
+- **Claude Desktop / Claude Code / Cursor (1-click OAuth 2.1 MCP):** `https://genmagic.co/api/mcp/connect` ([Connect in Claude](https://genmagic.co/claude?utm_source=github&utm_medium=readme&utm_campaign=faceless-shorts-v124)) with `create_ad_variations`, `create_product_pack`, `create_video_series`, and `create_avatar_batch`.
+- **Focused Shorts & Avatars MCP Servers:** `/api/mcp/shorts` (13 tools) and `/api/mcp/avatars` (17 tools, [docs](https://genmagic.co/ai-avatar-mcp?utm_source=github&utm_medium=readme&utm_campaign=faceless-shorts-v124)).
+- **Google Gemini CLI & Google ADK:** `pip install google-adk-genmagic` ([Gemini setup](https://genmagic.co/gemini?utm_source=github&utm_medium=readme&utm_campaign=faceless-shorts-v124)).
